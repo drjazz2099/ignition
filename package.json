@@ -1,0 +1,27 @@
+{
+  "name": "ignition-harness",
+  "version": "0.1.0",
+  "description": "Deterministic rails for probabilistic coding agents: a ~300-line zero-dependency AI delivery harness.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jazz Kang",
+  "bin": {
+    "ignition": "./harness.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node demo.mjs",
+    "check": "node --check harness.mjs && node --check adapters.mjs && node --check demo.mjs && node --check tests/harness.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ai-software-factory",
+    "coding-agents",
+    "deterministic-harness",
+    "design-by-contract",
+    "tdd",
+    "atdd"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "allowedPaths": ["src/"],
+  "lockedPaths": ["tests/", "package.json"],
+  "verifyCmd": "npm test",
+  "maxTries": 3,
+  "adapter": "claude",
+  "commitOnGreen": true
+}

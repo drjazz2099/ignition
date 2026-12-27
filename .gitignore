@@ -1,0 +1,4 @@
+node_modules/
+.ignition/
+.DS_Store
+*.log
