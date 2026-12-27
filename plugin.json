@@ -1,0 +1,28 @@
+{
+  "name": "ignition",
+  "displayName": "Ignition",
+  "version": "0.2.0",
+  "description": "Deterministic rails for probabilistic coding agents: Design-by-Contract PreToolUse path locks, Stop verification gates, and a ~300-line standalone CLI harness.",
+  "suggestedPrompts": [
+    "Use ignition to lock tests/ and implement this spec inside src/",
+    "Run the ignition offline demo to see the cheating-agent guard",
+    "Turn this recurring mistake into a permanent deterministic check"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "ai-software-factory",
+    "deterministic-harness",
+    "tdd",
+    "atdd",
+    "design-by-contract",
+    "hooks"
+  ],
+  "author": {
+    "name": "Jazz Kang",
+    "url": "https://jazzkang.ch"
+  },
+  "homepage": "https://jazzkang.ch/insights/deterministic-rails-probabilistic-engines",
+  "repository": "https://github.com/drjazz2099/ignition",
+  "license": "MIT",
+  "skills": ["./skills"]
+}

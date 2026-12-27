@@ -68,12 +68,33 @@ node /path/to/ignition/harness.mjs \
 
 You can also place a `harness.config.json` in the root of your target repository (see [examples/harness.config.json](examples/harness.config.json)). CLI flags override config values.
 
+## Using as an Antigravity Plugin
+
+`ignition` ships as a native Antigravity plugin (`plugin.json`, `hooks.json`, and `skills/ignition/SKILL.md`), bringing the exact same Design-by-Contract rails straight into interactive Antigravity sessions:
+
+- **Global install (all workspaces):**
+
+```bash
+ln -s /path/to/ignition ~/.gemini/config/plugins/ignition
+```
+
+- **Per-repository install (shared via git):** copy or vendor the repository into `.agents/plugins/ignition/` inside your project.
+
+### How the Plugin Hooks Work
+
+Fast lane stays the default: whenever a workspace has **no** `.ignition/active-lock.json`, both hooks immediately allow normal editing and stopping with zero friction.
+
+When you start a harnessed task and create `.ignition/active-lock.json`:
+- **`PreToolUse` (`hooks/guard-locked-paths.mjs`):** hard-denies any file write or edit inside `lockedPaths` or outside `allowedPaths` before a single byte changes.
+- **`Stop` (`hooks/verify-before-stop.mjs`):** runs `verifyCmd` before the turn finishes. If it exits non-zero, it feeds the combined `stdout + stderr` back and forces continuation up to `maxTries`. On exit `0`, it auto-clears the lock.
+
 ## Files
 
-- `harness.mjs`: the complete zero-dependency deterministic state machine.
+- `harness.mjs`: the complete zero-dependency deterministic state machine (~320 lines).
 - `adapters.mjs`: pluggable CLI wrappers (`claude`, `codex`, `ollama`, `cmd`, or programmatic `adapterFn`).
+- `plugin.json`, `hooks.json`, `hooks/`, `skills/ignition/SKILL.md`: native Antigravity plugin manifest, `PreToolUse` path lock, `Stop` verify gate, and skill runbook.
 - `demo.mjs`: runnable two-scenario offline demo.
-- `tests/harness.test.mjs`: `node:test` suite verifying preconditions, scope enforcement, combined output capture, clean escalation, and external command execution.
+- `tests/`: `node:test` suites covering both the standalone harness and Antigravity lifecycle hooks.
 
 ## Licence
 

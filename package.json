@@ -1,6 +1,6 @@
 {
   "name": "ignition",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deterministic rails for probabilistic coding agents: a ~300-line zero-dependency AI delivery harness.",
   "type": "module",
   "license": "MIT",
@@ -11,7 +11,7 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "demo": "node demo.mjs",
-    "check": "node --check harness.mjs && node --check adapters.mjs && node --check demo.mjs && node --check tests/harness.test.mjs"
+    "check": "node --check harness.mjs && node --check adapters.mjs && node --check demo.mjs && node --check hooks/guard-locked-paths.mjs && node --check hooks/verify-before-stop.mjs && node --check tests/harness.test.mjs && node --check tests/hooks.test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
