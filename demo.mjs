@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Self-contained offline demo of ignition-harness.
+ * Self-contained offline demo of ignition.
  * Zero API keys required: spins up two disposable git repos in /tmp and shows:
  *   1. A "cheating" builder trying to loosen the acceptance test -> caught & reverted -> fixes src/ -> green commit.
  *   2. A stuck builder failing 3 times -> failure log saved -> clean reset & human escalation.

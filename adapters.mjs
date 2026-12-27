@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 
 /**
- * Pluggable agent adapters for ignition-harness.
+ * Pluggable agent adapters for ignition.
  *
  * Every adapter receives:
  *   { prompt, repoDir, specPath, allowedPaths, attempt, feedback, cmd, model }

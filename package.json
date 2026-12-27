@@ -1,5 +1,5 @@
 {
-  "name": "ignition-harness",
+  "name": "ignition",
   "version": "0.1.0",
   "description": "Deterministic rails for probabilistic coding agents: a ~300-line zero-dependency AI delivery harness.",
   "type": "module",

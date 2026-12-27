@@ -1,8 +1,8 @@
-# ignition-harness
+# ignition
 
 **Deterministic rails for probabilistic coding agents**, written in roughly 300 lines of plain, zero-dependency Node.js.
 
-Handing a coding agent a linter, a test runner, and `git` is like leaving a breathalyser in the glovebox: the instrument is solid, yet you are still trusting the driver to use it. `ignition-harness` wires those checks straight into the ignition. Plain code owns every state transition, confines the agent to allowed paths, refuses to commit unless checks exit `0`, and pulls the andon cord after a bounded number of retries.
+Handing a coding agent a linter, a test runner, and `git` is like leaving a breathalyser in the glovebox: the instrument is solid, yet you are still trusting the driver to use it. `ignition` wires those checks straight into the ignition. Plain code owns every state transition, confines the agent to allowed paths, refuses to commit unless checks exit `0`, and pulls the andon cord after a bounded number of retries.
 
 Companion repository to [Deterministic Rails, Probabilistic Engines: Your First AI Harness in 300 Lines](https://jazzkang.ch/insights/deterministic-rails-probabilistic-engines).
 
@@ -23,8 +23,8 @@ Companion repository to [Deterministic Rails, Probabilistic Engines: Your First 
 Requires Node.js 20 or later. Zero npm dependencies.
 
 ```bash
-git clone https://github.com/drjazz2099/ignition-harness.git
-cd ignition-harness
+git clone https://github.com/drjazz2099/ignition.git
+cd ignition
 
 # Run the self-contained offline demo (no API keys needed)
 npm run demo
@@ -43,7 +43,7 @@ Drop a spec file in your repository (plus a failing acceptance test under `tests
 
 ```bash
 # Using Claude Code CLI
-node /path/to/ignition-harness/harness.mjs \
+node /path/to/ignition/harness.mjs \
   --repo /path/to/your-project \
   --spec specs/fix-rounding.md \
   --allow src/ \
@@ -54,13 +54,13 @@ node /path/to/ignition-harness/harness.mjs \
   --adapter claude
 
 # Using Codex CLI
-node /path/to/ignition-harness/harness.mjs --spec specs/fix.md --adapter codex
+node /path/to/ignition/harness.mjs --spec specs/fix.md --adapter codex
 
 # Using local Ollama
-node /path/to/ignition-harness/harness.mjs --spec specs/fix.md --adapter ollama --model qwen2.5-coder:14b
+node /path/to/ignition/harness.mjs --spec specs/fix.md --adapter ollama --model qwen2.5-coder:14b
 
 # Using any custom script or CLI agent
-node /path/to/ignition-harness/harness.mjs \
+node /path/to/ignition/harness.mjs \
   --spec specs/fix.md \
   --adapter cmd \
   --agent-cmd "./scripts/my-agent.sh"

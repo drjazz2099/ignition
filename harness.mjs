@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ignition-harness — Deterministic Rails, Probabilistic Engines (~300 lines)
+ * ignition — Deterministic Rails, Probabilistic Engines (~300 lines)
  *
  * Zero-dependency Node.js state machine wrapping any coding agent:
  *   1. Preconditions: clean git tree, spec present, locked paths hashed.
