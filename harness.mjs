@@ -171,7 +171,11 @@ export function runHarness(rawOptions) {
     throw new Error(`Precondition failed: working tree is dirty (${dirty.map((f) => f.rel).join(", ")}).`);
   }
   if (rawOptions.branch) {
-    const co = runGit(["checkout", "-B", rawOptions.branch], repoDir);
+    const exists = runGit(["show-ref", "--verify", "--quiet", `refs/heads/${rawOptions.branch}`], repoDir).exitCode === 0;
+    if (exists) {
+      throw new Error(`Precondition failed: branch '${rawOptions.branch}' already exists. Pass a fresh task branch name.`);
+    }
+    const co = runGit(["checkout", "-b", rawOptions.branch], repoDir);
     if (co.exitCode !== 0) throw new Error(`Precondition failed: branch checkout failed: ${co.output}`);
   }
 
@@ -268,13 +272,22 @@ export function runHarness(rawOptions) {
     });
   }
 
-  // Station 4 (Red): Save failure log FIRST, then reset & clean worktree
+  // Station 4 (Red): Save failure log FIRST, then reset & clean only on a clean dedicated task branch
+  const currentBranch = runGit(["rev-parse", "--abbrev-ref", "HEAD"], repoDir).stdout;
+  const isProtectedBranch = currentBranch === "main" || currentBranch === "master";
+  const canReset = !rawOptions.allowDirty && (Boolean(rawOptions.branch) || !isProtectedBranch);
+
   trace.status = "escalated";
   trace.finishedAt = new Date().toISOString();
+  trace.resetPerformed = canReset;
   trace.failureLogPath = saveArtifact(repoDir, "failures", `${stamp}-${specId}.md`, formatFailureMarkdown(trace));
   trace.tracePath = saveArtifact(repoDir, "traces", `${stamp}-${specId}.json`, JSON.stringify(trace, null, 2) + "\n");
-  runGit(["reset", "--hard", "HEAD"], repoDir);
-  runGit(["clean", "-fd", "-e", `${HARNESS_DIR}/`], repoDir);
+  if (canReset) {
+    runGit(["reset", "--hard", "HEAD"], repoDir);
+    runGit(["clean", "-fd", "-e", `${HARNESS_DIR}/`], repoDir);
+  } else {
+    console.error(`[ignition] Skipped destructive reset on '${currentBranch}' (protected or --allow-dirty). Review changes manually.`);
+  }
   return trace;
 }
 
@@ -314,7 +327,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`PASS (${res.attempts.length}/${res.maxTries})${res.commitSha ? ` · commit ${res.commitSha}` : ""} · trace: ${res.tracePath}`);
       process.exit(0);
     }
-    console.error(`ESCALATED after ${res.maxTries} attempts · tree reset · log: ${res.failureLogPath}`);
+    console.error(`ESCALATED after ${res.maxTries} attempts · ${res.resetPerformed ? "tree reset" : "tree kept"} · log: ${res.failureLogPath}`);
     process.exit(1);
   } catch (err) {
     console.error(`HARNESS ERROR: ${err.message}`);

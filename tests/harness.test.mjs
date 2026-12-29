@@ -134,12 +134,13 @@ test("captures combined stdout + stderr on verify failure and passes feedback to
   }
 });
 
-test("escalation saves failure log BEFORE hard-resetting tracked and untracked files", () => {
+test("escalation saves failure log BEFORE hard-resetting tracked and untracked files on a task branch", () => {
   const dir = makeFixtureRepo();
   try {
     const trace = runHarness({
       repoDir: dir,
       specPath: "specs/add.md",
+      branch: "task/escalation-clean",
       verifyCmd: "npm test",
       maxTries: 2,
       adapterFn: ({ repoDir }) => {
@@ -150,6 +151,7 @@ test("escalation saves failure log BEFORE hard-resetting tracked and untracked f
     });
 
     assert.equal(trace.status, "escalated");
+    assert.equal(trace.resetPerformed, true);
     assert.equal(trace.attempts.length, 2);
     assert.equal(gitChangedFiles(dir).length, 0);
     assert.equal(fs.existsSync(path.join(dir, "src/untracked.mjs")), false);
@@ -157,6 +159,27 @@ test("escalation saves failure log BEFORE hard-resetting tracked and untracked f
     assert.equal(fs.existsSync(path.join(dir, trace.tracePath)), true);
     const md = fs.readFileSync(path.join(dir, trace.failureLogPath), "utf8");
     assert.match(md, /Ignition Escalation: add/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("escalation refuses destructive reset when running directly on main without --branch", () => {
+  const dir = makeFixtureRepo();
+  try {
+    const trace = runHarness({
+      repoDir: dir,
+      specPath: "specs/add.md",
+      verifyCmd: "npm test",
+      maxTries: 1,
+      adapterFn: ({ repoDir }) => {
+        fs.writeFileSync(path.join(repoDir, "src/calc.mjs"), "export function add() { return 42; }\n");
+        return { exitCode: 0, output: "" };
+      },
+    });
+    assert.equal(trace.status, "escalated");
+    assert.equal(trace.resetPerformed, false);
+    assert.match(fs.readFileSync(path.join(dir, "src/calc.mjs"), "utf8"), /42/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
